@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Anime Tracker Pro</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        AnimeTracker
+    </div>
+
+    <nav>
+
+        <a href="index.html" class="active">
+            🏠 ホーム
+        </a>
+
+        <a href="library.html">
+            📚 ライブラリ
+        </a>
+
+        <a href="calendar.html">
+            📅 カレンダー
+        </a>
+
+        <a href="stats.html">
+            📊 統計
+        </a>
+
+        <a href="settings.html">
+           ⚙️ 設定
+        </a>
+
+    </nav>
+
+</div>
+
+<div class="content">
+
+    <header>
+
+        <h1>
+            ダッシュボード
+        </h1>
+
+    </header>
+
+    <section class="dashboard-grid">
+
+        <div class="card">
+            <h3>登録作品数</h3>
+            <span id="animeCount">
+                0
+            </span>
+        </div>
+
+        <div class="card">
+            <h3>視聴中</h3>
+            <span id="watchingCount">
+                0
+            </span>
+        </div>
+
+        <div class="card">
+            <h3>完走作品</h3>
+            <span id="completedCount">
+                0
+            </span>
+        </div>
+
+        <div class="card">
+            <h3>完走率</h3>
+            <span id="completionRate">
+                0%
+            </span>
+        </div>
+
+    </section>
+
+    <section class="recent">
+
+        <h2>
+            最近見た作品
+        </h2>
+
+        <div id="recentAnime">
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="js/storage.js"></script>
+
+<script>
+
+function updateDashboard(){
+
+    const anime =
+    AnimeStorage.getAll();
+
+    document.getElementById(
+        "animeCount"
+    ).textContent =
+    anime.length;
+
+    const watching =
+    anime.filter(
+        a => a.status === "watching"
+    );
+
+    const completed =
+    anime.filter(
+        a => a.status === "completed"
+    );
+
+    document.getElementById(
+        "watchingCount"
+    ).textContent =
+    watching.length;
+
+    document.getElementById(
+        "completedCount"
+    ).textContent =
+    completed.length;
+
+    const rate =
+    anime.length
+    ? Math.round(
+        completed.length /
+        anime.length * 100
+      )
+    : 0;
+
+    document.getElementById(
+        "completionRate"
+    ).textContent =
+    rate + "%";
+
+    const recent =
+    [...anime]
+    .sort(
+        (a,b)=>
+        b.lastViewed -
+        a.lastViewed
+    )
+    .slice(0,5);
+
+    const container =
+    document.getElementById(
+        "recentAnime"
+    );
+
+    container.innerHTML =
+    "";
+
+    recent.forEach(item=>{
+
+        container.innerHTML += `
+        <div class="anime-card">
+
+            <img src="${
+                item.image ||
+                'https://via.placeholder.com/100'
+            }">
+
+            <div>
+
+                <h3>
+                    ${item.title}
+                </h3>
+
+                <p>
+                    ${item.currentEpisode}
+                    /
+                    ${item.totalEpisodes}
+                    話
+                </p>
+
+            </div>
+
+        </div>
+        `;
+
+    });
+
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
+<script>
+
+if(
+"serviceWorker"
+in navigator
+){
+
+navigator
+.serviceWorker
+.register(
+"sw.js"
+);
+
+}
+
+</script>

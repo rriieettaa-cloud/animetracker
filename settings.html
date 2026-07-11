@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>設定</title>
+
+<link rel="stylesheet"
+href="css/style.css">
+
+<style>
+
+.setting-card{
+background:rgba(255,255,255,.05);
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.setting-card h2{
+margin-bottom:15px;
+}
+
+.setting-card button{
+margin-top:10px;
+margin-right:10px;
+}
+
+.danger{
+background:#dc2626;
+}
+
+.success{
+background:#16a34a;
+}
+
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+AnimeTracker
+</div>
+
+<nav>
+
+<a href="index.html">🏠 ホーム</a>
+<a href="library.html">📚 ライブラリ</a>
+<a href="calendar.html">📅 カレンダー</a>
+<a href="stats.html">📊 統計</a>
+<a href="settings.html"
+class="active">⚙️ 設定</a>
+
+</nav>
+
+</div>
+
+<div class="content">
+
+<h1>設定</h1>
+
+<div class="setting-card">
+
+<h2>バックアップ</h2>
+
+<button
+class="success"
+id="exportBtn">
+
+JSONエクスポート
+
+</button>
+
+<input
+type="file"
+id="importFile">
+
+<button
+id="importBtn">
+
+JSONインポート
+
+</button>
+
+</div>
+
+<div class="setting-card">
+
+<h2>テーマ</h2>
+
+<button id="themeBtn">
+
+ダークモード切替
+
+</button>
+
+</div>
+
+<div class="setting-card">
+
+<h2>危険操作</h2>
+
+<button
+class="danger"
+id="deleteAllBtn">
+
+全データ削除
+
+</button>
+
+</div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Anime Tracker - Library</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.library-layout{
+display:grid;
+grid-template-columns:350px 1fr;
+gap:25px;
+}
+
+.form-card{
+background:rgba(255,255,255,.05);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+}
+
+.form-card h2{
+margin-bottom:15px;
+}
+
+.anime-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fill,minmax(280px,1fr));
+gap:20px;
+}
+
+.cover-preview{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin-top:10px;
+background:#334155;
+}
+
+.search-row{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.star-select{
+display:flex;
+gap:5px;
+margin-top:10px;
+}
+
+.star{
+font-size:24px;
+cursor:pointer;
+opacity:.3;
+}
+
+.star.active{
+opacity:1;
+}
+
+.badge{
+display:inline-block;
+padding:5px 10px;
+border-radius:20px;
+font-size:.8rem;
+margin-top:10px;
+}
+
+.watching{
+background:#0284c7;
+}
+
+.completed{
+background:#16a34a;
+}
+
+.paused{
+background:#d97706;
+}
+
+.card-actions{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.card-actions button{
+flex:1;
+}
+
+@media(max-width:900px){
+
+.library-layout{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+AnimeTracker
+</div>
+
+<nav>
+
+<a href="index.html">
+🏠 ホーム
+</a>
+
+<a href="library.html" class="active">
+📚 ライブラリ
+</a>
+
+<a href="calendar.html">
+📅 カレンダー
+</a>
+
+<a href="stats.html">
+📊 統計
+</a>
+
+<a href="settings.html">
+⚙️ 設定
+</a>
+
+</nav>
+
+</div>
+
+<div class="content">
+
+<h1>ライブラリ</h1>
+
+<div class="library-layout">
+
+<div class="form-card">
+
+<h2>作品登録</h2>
+
+<input id="title"
+placeholder="作品名">
+
+<input id="genre"
+placeholder="ジャンル">
+
+<input id="year"
+type="number"
+placeholder="放送年">
+
+<input id="totalEpisodes"
+type="number"
+placeholder="総話数">
+
+<input id="currentEpisode"
+type="number"
+placeholder="現在話数">
+
+<select id="status">
+
+<option value="watching">
+視聴中
+</option>
+
+<option value="completed">
+完走
+</option>
+
+<option value="paused">
+保留
+</option>
+
+</select>
+
+<input
+type="file"
+id="imageInput"
+accept="image/*">
+
+<img
+id="preview"
+class="cover-preview">
+
+<div class="star-select">
+
+<span class="star"
+data-rating="1">⭐</span>
+
+<span class="star"
+data-rating="2">⭐</span>
+
+<span class="star"
+data-rating="3">⭐</span>
+
+<span class="star"
+data-rating="4">⭐</span>
+
+<span class="star"
+data-rating="5">⭐</span>
+
+</div>
+
+<textarea
+id="memo"
+placeholder="メモ"></textarea>
+
+<button id="saveBtn">
+保存
+</button>
+
+</div>
+
+<div>
+
+<div class="search-row">
+
+<input
+id="searchInput"
+placeholder="検索">
+
+<select id="filterStatus">
+
+<option value="">
+すべて
+</option>
+
+<option value="watching">
+視聴中
+</option>
+
+<option value="completed">
+完走
+</option>
+
+<option value="paused">
+保留
+</option>
+
+</select>
+
+</div>
+
+<div id="animeGrid"
+class="anime-grid">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/library.js"></script>
+
+</body>
+</html>

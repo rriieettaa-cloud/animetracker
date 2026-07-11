@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>カレンダー</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.calendar-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.calendar-grid{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:10px;
+}
+
+.day-name,
+.day{
+background:rgba(255,255,255,.05);
+padding:15px;
+border-radius:15px;
+text-align:center;
+}
+
+.day{
+min-height:120px;
+cursor:pointer;
+}
+
+.day-number{
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.event{
+background:#38bdf8;
+padding:4px;
+border-radius:8px;
+font-size:.8rem;
+margin-top:4px;
+}
+
+.selected-list{
+margin-top:30px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<div class="logo">AnimeTracker</div>
+
+<nav>
+<a href="index.html">🏠 ホーム</a>
+<a href="library.html">📚 ライブラリ</a>
+<a href="calendar.html" class="active">📅 カレンダー</a>
+<a href="stats.html">📊 統計</a>
+<a href="settings.html">⚙️ 設定</a>
+</nav>
+</div>
+
+<div class="content">
+
+<h1>視聴カレンダー</h1>
+
+<div class="calendar-header">
+
+<button id="prevMonth">
+←
+</button>
+
+<h2 id="monthTitle"></h2>
+
+<button id="nextMonth">
+→
+</button>
+
+</div>
+
+<div id="calendarGrid"
+class="calendar-grid">
+</div>
+
+<div class="selected-list">
+
+<h2>その日の視聴履歴</h2>
+
+<div id="selectedEvents">
+日付を選択してください
+</div>
+
+</div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/calendar.js"></script>
+
+</body>
+</html>
